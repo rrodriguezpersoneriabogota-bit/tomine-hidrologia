@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuenca Tominé - Estudio Hidrológico y Balance Hídrico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --water-deep: #0A4D68;
+            --water-mid: #088395;
+            --water-light: #05BFDB;
+            --earth: #6B8E23;
+            --earth-light: #9ACD32;
+            --sand: #E8DCC4;
+            --white: #FAFAFA;
+            --dark: #1A1A1A;
+            --accent: #FF6B35;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            color: var(--dark);
+            overflow-x: hidden;
+            background: var(--white);
+            line-height: 1.7;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--water-deep) 0%, var(--water-mid) 50%, var(--water-light) 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+            animation: wave 20s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5.5rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: white;
+            fill: none;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        nav.visible {
+            transform: translateY(0);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--water-mid);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Section Styling */
+        section {
+            padding: clamp(3rem, 10vw, 8rem) clamp(1rem, 5vw, 3rem);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--water-mid);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 700px;
+            margin: 2rem auto 0;
+        }
+
+        /* Sustainability Banner */
+        .sustainability-banner {
+            background: linear-gradient(135deg, var(--earth) 0%, var(--earth-light) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sustainability-banner::before {
+            content: '💧';
+            font-size: 15rem;
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            transform: translateY(-50%);
+            opacity: 0.1;
+        }
+
+        .sustainability-banner::after {
+            content: '🌱';
+            font-size: 12rem;
+            position: absolute;
+            top: 50%;
+            right: 10%;
+            transform: translateY(-50%);
+            opacity: 0.1;
+        }
+
+        .sustainability-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .sustainability-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .sustainability-banner p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--water-deep);
+        }
+
+        .card p {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .card-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--water-mid);
+            margin: 1rem 0;
+        }
+
+        /* Interactive Map Section */
+        .map-container {
+            background: var(--sand);
+            padding: 4rem 2rem;
+            border-radius: 30px;
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(45deg, rgba(10, 77, 104, 0.03) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(10, 77, 104, 0.03) 25%, transparent 25%);
+            background-size: 60px 60px;
+        }
+
+        .map-info {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .map-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--water-deep);
+        }
+
+        /* Data Visualization */
+        .data-viz {
+            background: linear-gradient(to bottom, white, var(--sand));
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+        }
+
+        .viz-row {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .viz-label {
+            font-weight: 600;
+            min-width: 200px;
+            color: var(--water-deep);
+            font-size: 1.1rem;
+        }
+
+        .viz-bar {
+            flex: 1;
+            height: 40px;
+            background: linear-gradient(to right, var(--water-deep), var(--water-light));
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .viz-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 30%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(400%); }
+        }
+
+        .viz-value {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            margin-left: 1rem;
+            font-size: 1.2rem;
+            color: var(--water-mid);
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .team-member:hover {
+            transform: scale(1.05);
+        }
+
+        .team-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--water-mid), var(--water-light));
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .team-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .team-role {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Call to Action */
+        .cta {
+            background: linear-gradient(135deg, var(--water-deep), var(--water-light));
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+            border-radius: 30px;
+            margin: 4rem 0;
+        }
+
+        .cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: white;
+            color: var(--water-deep);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-stats {
+                gap: 1.5rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+
+            .viz-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .viz-label {
+                min-width: auto;
+            }
+
+            .viz-bar {
+                width: 100%;
+            }
+        }
+
+        /* Animation on scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Impact indicators */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .impact-item {
+            background: linear-gradient(135deg, rgba(10, 77, 104, 0.05), rgba(5, 191, 219, 0.05));
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(10, 77, 104, 0.1);
+            transition: all 0.3s;
+        }
+
+        .impact-item:hover {
+            border-color: var(--water-mid);
+            transform: scale(1.05);
+        }
+
+        .impact-emoji {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .impact-title {
+            font-weight: 600;
+            color: var(--water-deep);
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-desc {
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#proyecto">Proyecto</a></li>
+            <li><a href="#datos">Datos</a></li>
+            <li><a href="#sostenibilidad">Sostenibilidad</a></li>
+            <li><a href="#equipo">Equipo</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Cuenca del Embalse Tominé</h1>
+            <p class="hero-subtitle">Estudio Hidrológico Integral y Balance Hídrico para la Sostenibilidad del Recurso Agua</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">365.09</span>
+                    <span class="stat-label">km² de cuenca</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">900.18</span>
+                    <span class="stat-label">mm/año precipitación</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">Orden 6</span>
+                    <span class="stat-label">Red de drenaje</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24" stroke-width="2">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Sustainability Banner -->
+    <div class="sustainability-banner">
+        <div class="sustainability-content">
+            <h2>El Agua es Vida, la Sostenibilidad es Futuro</h2>
+            <p>
+                El embalse de Tominé no es solo un cuerpo de agua; es el corazón hidrológico que nutre a miles de familias, 
+                regula el clima local y sostiene ecosistemas únicos de páramo y bosque altoandino. Nuestro estudio hidrológico 
+                no solo documenta números, sino que traza el camino hacia una gestión responsable, sostenible e inteligente 
+                del recurso más valioso del planeta: el agua.
+            </p>
+        </div>
+    </div>
+
+    <!-- Proyecto Section -->
+    <section id="proyecto">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Sobre el Proyecto</h2>
+            <p class="section-subtitle">
+                Estudio hidrológico integral de la cuenca y balance hídrico del embalse de Tominé, 
+                desarrollado por GEONOVA Ingeniería Hidrológica S.A.S.
+            </p>
+        </div>
+
+        <div class="card-grid">
+            <div class="card fade-in">
+                <div class="card-icon">📍</div>
+                <h3>Ubicación Estratégica</h3>
+                <p>
+                    Localizada en el departamento de Cundinamarca, en la parte alta de la Cordillera Oriental, 
+                    la cuenca del embalse Tominé abarca los municipios de Guatavita, Sesquilé, Tocancipá y Gachancipá, 
+                    con un rango altitudinal de 2,550 a 3,300 msnm.
+                </p>
+            </div>
+
+            <div class="card fade-in">
+                <div class="card-icon">🎯</div>
+                <h3>Objetivo Principal</h3>
+                <p>
+                    Consolidar una delimitación reproducible de la cuenca y una caracterización física y antrópica 
+                    consistente, usando información hidrometeorológica de calidad y análisis espacial avanzado con 
+                    ArcGIS Pro y Google Earth Engine.
+                </p>
+            </div>
+
+            <div class="card fade-in">
+                <div class="card-icon">🔬</div>
+                <h3>Metodología Rigurosa</h3>
+                <p>
+                    Aplicación del flujo hidrológico estándar (Fill, Flow Direction/Accumulation, Snap Pour Point, Watershed), 
+                    análisis multitemporal de coberturas, y evaluación de escenarios climáticos futuros (SSP2-4.5 y SSP5-8.5).
+                </p>
+            </div>
+
+            <div class="card fade-in">
+                <div class="card-icon">💡</div>
+                <h3>Innovación Tecnológica</h3>
+                <p>
+                    Integración de datos IDEAM, CAR, productos globales ESA WorldCover y Dynamic World, 
+                    modelación climática CESM2 y MIROC6, y visualización cartográfica profesional con 
+                    sistema MAGNA-SIRGAS 2018 (EPSG:9377).
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Datos Clave Section -->
+    <section id="datos">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Datos Clave del Estudio</h2>
+            <p class="section-subtitle">
+                Resultados principales del análisis hidrológico integral
+            </p>
+        </div>
+
+        <div class="data-viz fade-in">
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 2rem; color: var(--water-deep); text-align: center;">
+                Parámetros Hidrológicos Fundamentales
+            </h3>
+
+            <div class="viz-row">
+                <div class="viz-label">Área de la Cuenca</div>
+                <div class="viz-bar" style="width: 100%;"></div>
+                <div class="viz-value">365.09 km²</div>
+            </div>
+
+            <div class="viz-row">
+                <div class="viz-label">Precipitación Media Anual</div>
+                <div class="viz-bar" style="width: 75%;"></div>
+                <div class="viz-value">900.18 mm/año</div>
+            </div>
+
+            <div class="viz-row">
+                <div class="viz-label">Rango Altitudinal</div>
+                <div class="viz-bar" style="width: 65%;"></div>
+                <div class="viz-value">2,550 - 3,300 msnm</div>
+            </div>
+
+            <div class="viz-row">
+                <div class="viz-label">Orden de la Red de Drenaje</div>
+                <div class="viz-bar" style="width: 85%;"></div>
+                <div class="viz-value">Orden 6 (Strahler)</div>
+            </div>
+
+            <div class="viz-row">
+                <div class="viz-label">Estaciones Monitoreadas</div>
+                <div class="viz-bar" style="width: 55%;"></div>
+                <div class="viz-value">13 estaciones</div>
+            </div>
+        </div>
+
+        <div class="map-container fade-in">
+            <div class="map-info">
+                <h3>Caracterización Espacial Integral</h3>
+                <p style="margin: 1.5rem 0; line-height: 1.8; color: #555;">
+                    La cuenca presenta una configuración alargada con orientación norte-sur, coherente con el control 
+                    estructural del relieve andino. La red de drenaje dendrítico alcanza orden 6 según Strahler, 
+                    indicando un sistema hidrográfico altamente integrado con significativa capacidad de concentración 
+                    de escorrentía superficial.
+                </p>
+                <div class="impact-grid">
+                    <div class="impact-item">
+                        <div class="impact-emoji">🏔️</div>
+                        <div class="impact-title">Relieve Montañoso</div>
+                        <div class="impact-desc">Pendientes moderadas a pronunciadas</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-emoji">🌧️</div>
+                        <div class="impact-title">Régimen Bimodal</div>
+                        <div class="impact-desc">Dos períodos lluviosos anuales</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-emoji">🌲</div>
+                        <div class="impact-title">Bosque Altoandino</div>
+                        <div class="impact-desc">Ecosistemas de páramo y bosque</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-emoji">📊</div>
+                        <div class="impact-title">Variabilidad Espacial</div>
+                        <div class="impact-desc">691-1,710 mm/año precipitación</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sostenibilidad Section -->
+    <section id="sostenibilidad" style="background: linear-gradient(to bottom, var(--white), var(--sand));">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Compromiso con la Sostenibilidad</h2>
+            <p class="section-subtitle">
+                La gestión responsable del recurso hídrico es fundamental para garantizar el bienestar de las generaciones presentes y futuras
+            </p>
+        </div>
+
+        <div class="card-grid">
+            <div class="card fade-in">
+                <div class="card-icon">🌍</div>
+                <h3>Cambio Climático</h3>
+                <p>
+                    Análisis de escenarios futuros (SSP2-4.5 y SSP5-8.5) con modelos CESM2 y MIROC6 para el periodo 
+                    2015-2100, proyectando cambios en precipitación que oscilan entre aumentos de hasta 1,349 mm/año 
+                    y posibles reducciones a 741 mm/año.
+                </p>
+                <div class="card-value">↑ 49%</div>
+                <p style="font-size: 0.9rem; color: #888;">Posible aumento precipitación (MIROC6 SSP5-8.5)</p>
+            </div>
+
+            <div class="card fade-in">
+                <div class="card-icon">🌿</div>
+                <h3>Conservación de Ecosistemas</h3>
+                <p>
+                    Los bosques altoandinos y páramos regulan naturalmente el ciclo hidrológico, incrementando 
+                    infiltración y reduciendo escorrentía. La sustitución por pastizales aumenta escorrentía entre 
+                    15-30%, incrementando erosión y sedimentación.
+                </p>
+                <div class="card-value">-30%</div>
+                <p style="font-size: 0.9rem; color: #888;">Reducción escorrentía con cobertura forestal</p>
+            </div>
+
+            <div class="card fade-in">
+                <div class="card-icon">💧</div>
+                <h3>Gestión Hídrica Inteligente</h3>
+                <p>
+                    El balance hídrico integral considera precipitación, evaporación, caudal y almacenamiento, 
+                    permitiendo tomar decisiones informadas sobre regulación de crecientes, abastecimiento y 
+                    generación hidroeléctrica sostenible.
+                </p>
+                <div class="card-value">365 km²</div>
+                <p style="font-size: 0.9rem; color: #888;">Cuenca bajo gestión integral</p>
+            </div>
+
+            <div class="card fade-in">
+                <div class="card-icon">🏘️</div>
+                <h3>Desarrollo Responsable</h3>
+                <p>
+                    El crecimiento periurbano incrementa superficies impermeables, vertimientos y carga de nutrientes. 
+                    Nuestro estudio identifica zonas críticas para priorizar tratamiento de aguas residuales y 
+                    prevenir eutrofización.
+                </p>
+                <div class="card-value">22,000</div>
+                <p style="font-size: 0.9rem; color: #888;">Habitantes en la cuenca (DANE 2018)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipo Section -->
+    <section id="equipo">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Nuestro Equipo</h2>
+            <p class="section-subtitle">
+                GEONOVA Ingeniería Hidrológica S.A.S. - Profesionales comprometidos con la excelencia técnica y la sostenibilidad
+            </p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-member fade-in">
+                <div class="team-icon">🎯</div>
+                <div class="team-name">Roger Rodríguez</div>
+                <div class="team-role">Director del Proyecto</div>
+            </div>
+
+            <div class="team-member fade-in">
+                <div class="team-icon">🗺️</div>
+                <div class="team-name">María Valentina Espitia</div>
+                <div class="team-role">Especialista en SIG</div>
+            </div>
+
+            <div class="team-member fade-in">
+                <div class="team-icon">📊</div>
+                <div class="team-name">Camilo Cuestas</div>
+                <div class="team-role">Analista de Datos Hidrometeorológicos</div>
+            </div>
+
+            <div class="team-member fade-in">
+                <div class="team-icon">🌡️</div>
+                <div class="team-name">Alejandro Rivera</div>
+                <div class="team-role">Especialista en Cambio Climático</div>
+            </div>
+
+            <div class="team-member fade-in">
+                <div class="team-icon">📝</div>
+                <div class="team-name">Nasly Villa</div>
+                <div class="team-role">Coordinadora de Documentación</div>
+            </div>
+
+            <div class="team-member fade-in">
+                <div class="team-icon">⏱️</div>
+                <div class="team-name">Juan Felipe Ballen Zambrano</div>
+                <div class="team-role">Gestor de Planeación y Seguimiento</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section>
+        <div class="cta fade-in" id="contacto">
+            <h2>Juntos por un Futuro Sostenible</h2>
+            <p>
+                La conservación del recurso hídrico es responsabilidad de todos. El conocimiento científico 
+                es el primer paso hacia la acción. Conectemos para construir un futuro donde el agua fluya 
+                limpia, abundante y equitativa para todas las formas de vida.
+            </p>
+            <a href="mailto:contacto@geonova.com" class="btn">Contáctanos</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">GEONOVA</div>
+            <p style="margin: 1rem 0; opacity: 0.8;">Ingeniería Hidrológica S.A.S.</p>
+            <div class="footer-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#proyecto">Proyecto</a>
+                <a href="#datos">Datos</a>
+                <a href="#sostenibilidad">Sostenibilidad</a>
+                <a href="#equipo">Equipo</a>
+                <a href="mailto:contacto@geonova.com">Contacto</a>
+            </div>
+            <div class="copyright">
+                © 2026 GEONOVA Ingeniería Hidrológica S.A.S. | Estudio Hidrológico Embalse Tominé
+                <br>
+                <small style="opacity: 0.6; font-size: 0.8rem;">
+                    Desarrollado en febrero 2026 | Fuentes: IDEAM, CAR, IGAC, DANE
+                </small>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('visible');
+            } else {
+                navbar.classList.remove('visible');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Dynamic year update
+        const yearElement = document.querySelector('.copyright');
+        if (yearElement) {
+            const currentYear = new Date().getFullYear();
+            yearElement.innerHTML = yearElement.innerHTML.replace('2026', currentYear);
+        }
+    </script>
+</body>
+</html>
